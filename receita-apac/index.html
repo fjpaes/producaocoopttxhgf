@@ -73,12 +73,14 @@
  #dicaIOS button{width:auto;min-height:32px;padding:4px 10px;margin:6px 0 0;background:#ffd54f;color:#333}
  @media (max-width:600px){.container{padding:14px;border-radius:12px;box-shadow:0 1px 6px rgba(0,0,0,.25)}h2{font-size:20px}}
 
+#avisoConfira{background:#fff8e1;border:1px solid #f0d36b;border-radius:10px;padding:10px 12px;margin:10px 0 14px;font-size:14px;line-height:1.4;color:#4a3b00}
 </style>
 </head>
 <body>
 <div id="dicaIOS">Para instalar no iPhone/iPad: toque em <b>Compartilhar</b> (quadrado com seta) e depois em <b>Adicionar à Tela de Início</b>. O app passa a abrir em tela cheia e funciona offline.<br><button type="button" onclick="fecharDica()">Entendi</button></div>
 <div class="container">
  <h2>Receita + APAC Renal — HGF</h2>
+ <div id="avisoConfira">Ferramenta de apoio ao preenchimento. O app calcula as quantidades e preenche a receita e a APAC, mas <b>não substitui o julgamento clínico</b>: confira doses, quantidades e dados do paciente antes de assinar. Os dados digitados ficam só neste aparelho e não são enviados à internet.</div>
  <button class="btn-danger" onclick="limparCampos()">Limpar campos do paciente e da prescrição</button>
 
  <h3>Paciente</h3>
@@ -509,7 +511,7 @@ const MODELO_APAC_B64 = "JVBERi0xLjcKJYGBgYEKCjEgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGV
  const LS_V1 = "gerador_receita_apac_medico_v1";
  const LS_KEY = "gerador_receita_apac_perfis_v2";
  const PERFIL_PADRAO = {
-  medNome: "Fernando José Villar Nogueira Paes", medCrm: "CRM-CE 6410", medCns: "700.007.696.424.607",
+  medNome: "", medCrm: "", medCns: "",
   medCidade: "Fortaleza", medCnes: "2497654", medEstab: "HGF", apCid: "Z94-0", apDiag: "TRANSPLANTE RENAL",
   apAnamnese: "PACIENTE SUBMETIDO A CIRURGIA DE TRANSPLANTE RENAL FAZENDO USO DE IMUNOSSUPRESSOR",
   apTratPrev: "", apTratPrevTxt: "", apIncapaz: "", apCaixaAlta: true, rodapeMedico: true, rxCarimbo: true,
@@ -556,6 +558,7 @@ const MODELO_APAC_B64 = "JVBERi0xLjcKJYGBgYEKCjEgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGV
   }
   if (!ST.perfis[ST.ativo]) ST.ativo = Object.keys(ST.perfis)[0];
   preencherSelect(); aplicarPerfilNaTela();
+  if (!ST.perfis[ST.ativo].medNome) document.getElementById("boxMedico").open = true;
   CAMPOS_MEDICO.forEach(id => { const el = document.getElementById(id); el.addEventListener("input", salvarMedico); el.addEventListener("change", salvarMedico); });
   document.getElementById("selMedico").addEventListener("change", e => { ST.ativo = e.target.value; salvarPerfis(); aplicarPerfilNaTela(); });
  }
@@ -1041,6 +1044,7 @@ const MODELO_APAC_B64 = "JVBERi0xLjcKJYGBgYEKCjEgMCBvYmoKPDwKL0ZpbHRlciAvRmxhdGV
   const mae = document.getElementById("nomeMae").value.trim();
   const m = lerMedico();
   const querApac = modo !== "receita", querRec = modo !== "apac";
+  if (!m.medNome.trim() || !m.medCrm.trim()) { document.getElementById("boxMedico").open = true; exibirMensagem("Cadastre o médico solicitante (nome e CRM) em \"Médico solicitante\" antes de gerar.", "error", 7000); return; }
 
   if (querApac && (!paciente || !mae)) { exibirMensagem("Para a APAC, preencha o nome do paciente e o nome da mãe.", "error", 6000); return; }
   if (querApac && (!m.medNome.trim() || !m.medCns.trim())) { exibirMensagem("Preencha nome e CNS do médico (Médico solicitante) para a APAC.", "error", 6000); return; }

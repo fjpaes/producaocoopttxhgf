@@ -28,6 +28,8 @@ ATENÇÃO
   separado do Safari: cadastre/importe os médicos dentro do app instalado
   (Editar dados do médico > Importar médicos, com o arquivo gerado por "Exportar médicos").
 - Se você apagar o app ou os dados do Safari, os perfis são perdidos: guarde um backup com "Exportar médicos".
-- O arquivo traz como padrão os dados do Dr. Fernando (nome, CRM, CNS, CNES). Se hospedar em endereço público,
-  qualquer pessoa com o link vê esses dados: use um endereço privado/difícil de adivinhar ou troque os padrões.
-- Para atualizar o app, substitua os arquivos no servidor e aumente o número em sw.js (receita-apac-v1 -> v2).
+- Esta versão NÃO traz dados pessoais de nenhum médico. Na primeira abertura, preencha em "Médico solicitante":
+  nome, CRM e CNS. Os dados ficam só no aparelho de quem digitou (nada é enviado à internet).
+  Já vêm preenchidos apenas dados institucionais do HGF (CNES, endereço e telefones do ambulatório): ajuste se for outro serviço.
+- O app é uma ferramenta de apoio: confira doses, quantidades e dados do paciente antes de assinar a receita e a APAC.
+- Para atualizar o app, substitua os arquivos no servidor e aumente o número em sw.js (receita-apac-v2 -> v3).
