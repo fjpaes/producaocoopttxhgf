@@ -1,0 +1,33 @@
+RECEITA + APAC RENAL HGF — APP PARA iPHONE / iPAD (PWA)
+
+O QUE É
+App web instalável: abre em tela cheia pelo ícone na Tela de Início, funciona offline depois da primeira abertura
+e gera os PDFs (receita em 2 vias, APAC, ou os dois num único PDF) direto no aparelho. Nenhum dado de paciente é
+enviado para a internet: tudo é calculado no próprio iPhone/iPad.
+
+PASSO 1 — COLOCAR NA INTERNET (uma vez só; o iOS exige endereço https para instalar)
+Opção A (mais simples): acesse https://app.netlify.com/drop e arraste a PASTA com estes arquivos
+        (index.html, manifest.webmanifest, sw.js, icon-*.png). Ele devolve um endereço https.
+        Dica: crie uma conta gratuita para o endereço não expirar.
+Opção B: GitHub Pages ou Cloudflare Pages — envie os mesmos arquivos para um repositório e ative o Pages.
+Os arquivos devem ficar na mesma pasta, sem alterar os nomes.
+
+PASSO 2 — INSTALAR NO iPhone/iPad
+1. Abra o endereço no Safari.
+2. Toque em Compartilhar (quadrado com seta) > "Adicionar à Tela de Início" > Adicionar.
+3. Abra pelo ícone "Receita APAC". Na primeira vez, deixe carregar com internet; depois funciona offline.
+
+USO
+- Preencha paciente, mãe e doses; escolha o médico em "Médico solicitante".
+- Toque em "Gerar RECEITA + APAC (um único PDF)" (ou só um deles).
+- Na caixa verde "PDF pronto": "Compartilhar / Salvar em Arquivos" (AirDrop, WhatsApp, Arquivos, Imprimir),
+  "Abrir / Imprimir" (visualiza e imprime com AirPrint) ou "Baixar".
+
+ATENÇÃO
+- Os perfis de médicos ficam guardados no aparelho. O app instalado na Tela de Início tem armazenamento
+  separado do Safari: cadastre/importe os médicos dentro do app instalado
+  (Editar dados do médico > Importar médicos, com o arquivo gerado por "Exportar médicos").
+- Se você apagar o app ou os dados do Safari, os perfis são perdidos: guarde um backup com "Exportar médicos".
+- O arquivo traz como padrão os dados do Dr. Fernando (nome, CRM, CNS, CNES). Se hospedar em endereço público,
+  qualquer pessoa com o link vê esses dados: use um endereço privado/difícil de adivinhar ou troque os padrões.
+- Para atualizar o app, substitua os arquivos no servidor e aumente o número em sw.js (receita-apac-v1 -> v2).
